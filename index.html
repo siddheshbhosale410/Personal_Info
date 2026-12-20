@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Siddhesh Dattatray Bhosale</title>
+
+    <style>
+
+        /* ================= BASIC ================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            color: #222;
+
+            /* ================= ANIMATED BACKGROUND ================= */
+
+            background: linear-gradient(
+                -45deg,
+                #ffffff,
+                #eef7ff,
+                #f5f0ff,
+                #eafff8
+            );
+
+            background-size: 400% 400%;
+
+            animation: backgroundAnimation 15s ease infinite;
+
+            overflow-x: hidden;
+        }
+
+
+        /* ================= BACKGROUND ANIMATION ================= */
+
+        @keyframes backgroundAnimation {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+        }
+
+
+        /* ================= FLOATING BACKGROUND LIGHT ================= */
+
+        body::before,
+        body::after {
+
+            content: "";
+
+            position: fixed;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+
+            z-index: -1;
+
+            filter: blur(70px);
+
+            opacity: 0.30;
+
+            pointer-events: none;
+        }
+
+
+        body::before {
+
+            background: #00bfff;
+
+            top: 10%;
+            left: -100px;
+
+            animation: floatingOne 10s ease-in-out infinite alternate;
+        }
+
+
+        body::after {
+
+            background: #8a2be2;
+
+            bottom: 5%;
+            right: -100px;
+
+            animation: floatingTwo 12s ease-in-out infinite alternate;
+        }
+
+
+        @keyframes floatingOne {
+
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(150px, 100px);
+            }
+
+            100% {
+                transform: translate(50px, 250px);
+            }
+
+        }
+
+
+        @keyframes floatingTwo {
+
+            0% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(-150px, -100px);
+            }
+
+            100% {
+                transform: translate(-50px, -200px);
+            }
+
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            background-color: black;
+            color: white;
+
+            padding: 15px 40px;
+
+            z-index: 1000;
+
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+
+            margin-left: 25px;
+
+            font-size: 16px;
+
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #00bfff;
+        }
+
+
+        /* ================= COMMON SECTION ================= */
+
+        .section {
+            min-height: 650px;
+
+            display: flex;
+            align-items: center;
+
+            gap: 80px;
+
+            padding: 120px 70px 80px;
+
+            position: relative;
+
+            overflow: hidden;
+
+            /* Keep original section appearance */
+        }
+
+
+        /* LEFT AND RIGHT */
+
+        .info {
+            flex: 1;
+        }
+
+        .image {
+            flex: 1;
+
+            text-align: center;
+        }
+
+
+        /* ================= TEXT ================= */
+
+        .info h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .info h2 {
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .info p {
+            font-size: 18px;
+            line-height: 1.7;
+
+            margin-bottom: 15px;
+        }
+
+
+        /* ================= IMAGES ================= */
+
+        .image img {
+            width: 400px;
+            height: 400px;
+
+            object-fit: cover;
+
+            border-radius: 12px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+            /* Animation */
+            transition:
+                transform 0.5s ease,
+                box-shadow 0.5s ease;
+        }
+
+
+        /* ================= PHOTO HOVER ================= */
+
+        .image img:hover {
+
+            transform: scale(1.05);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.3);
+
+        }
+
+
+        .image h2 {
+            margin-top: 15px;
+
+            font-size: 22px;
+        }
+
+
+        /* ================= RESULT BOX ================= */
+
+        .result-box {
+            margin-top: 25px;
+
+            padding: 20px;
+
+            background-color: #f3f3f3;
+
+            border-left: 5px solid #007bff;
+
+            border-radius: 8px;
+
+            transition:
+                transform 0.4s ease,
+                box-shadow 0.4s ease;
+        }
+
+        .result-box h3 {
+            margin-bottom: 12px;
+        }
+
+        .result-box p {
+            margin-bottom: 5px;
+        }
+
+
+        /* ================= RESULT BOX HOVER ================= */
+
+        .result-box:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 10px 25px rgba(0, 123, 255, 0.2);
+
+        }
+
+
+        /* ================= HOME ================= */
+
+        #home {
+            background-color: #ffffff;
+        }
+
+        #home .image {
+            order: 1;
+        }
+
+        #home .info {
+            order: 2;
+        }
+
+
+        /* ================= SCHOOL ================= */
+
+        #school {
+            background-color: #f7f7f7;
+        }
+
+        #school .info {
+            order: 1;
+        }
+
+        #school .image {
+            order: 2;
+        }
+
+
+        /* ================= 11th - 12th ================= */
+
+        #junior-college {
+            background-color: white;
+        }
+
+        #junior-college .image {
+            order: 1;
+        }
+
+        #junior-college .info {
+            order: 2;
+        }
+
+
+        /* ================= ENGINEERING ================= */
+
+        #engineering {
+            background-color: #f7f7f7;
+        }
+
+        #engineering .info {
+            order: 1;
+        }
+
+        #engineering .image {
+            order: 2;
+        }
+
+
+        /* ================= INTERNSHIP ================= */
+
+        #internship {
+            background-color: white;
+        }
+
+        #internship .image {
+            order: 1;
+        }
+
+        #internship .info {
+            order: 2;
+        }
+
+
+        /* ================================================= */
+        /* SCROLL ANIMATION */
+        /* ================================================= */
+
+
+        /* PHOTO STARTS FROM RIGHT */
+
+        .section .image {
+
+            opacity: 0;
+
+            transform: translateX(150px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+        }
+
+
+        /* INFORMATION STARTS FROM LEFT */
+
+        .section .info {
+
+            opacity: 0;
+
+            transform: translateX(-100px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s ease;
+
+            transition-delay: 0.2s;
+        }
+
+
+        /* WHEN SECTION IS VISIBLE */
+
+        .section.show .image {
+
+            opacity: 1;
+
+            transform: translateX(0);
+        }
+
+
+        .section.show .info {
+
+            opacity: 1;
+
+            transform: translateX(0);
+        }
+
+
+        /* ================= HEADING ANIMATION ================= */
+
+        .info h1 {
+
+            transition:
+                transform 0.5s ease,
+                color 0.5s ease;
+        }
+
+
+        .info h1:hover {
+
+            transform: translateX(5px);
+
+            color: #007bff;
+        }
+
+
+        /* ================= CONTACT ================= */
+
+        #contact {
+            min-height: 400px;
+
+            padding: 120px 70px;
+
+            background-color: #f7f7f7;
+        }
+
+        #contact h1 {
+            margin-bottom: 25px;
+        }
+
+        #contact p {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                flex-direction: column;
+
+                gap: 12px;
+
+                padding: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .nav-links a {
+                margin: 5px 10px;
+            }
+
+            .section {
+                flex-direction: column;
+
+                gap: 40px;
+
+                padding: 130px 30px 70px;
+            }
+
+            .section .image,
+            .section .info {
+                order: unset !important;
+            }
+
+            .image img {
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+            }
+
+
+            /* Mobile animation */
+
+            .section .image {
+
+                transform: translateX(80px);
+
+            }
+
+            .section .info {
+
+                transform: translateX(-80px);
+
+            }
+
+        }
+
+
+        /* ================= REDUCE MOTION ================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            body {
+                animation: none;
+            }
+
+            body::before,
+            body::after {
+                animation: none;
+            }
+
+            .section .image,
+            .section .info {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+
+        }
+        /* ================= ANIMATED GLOWING BACKGROUND ================= */
+
+body::before,
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 350px;
+    height: 350px;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    opacity: 0.35;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+body::before {
+
+    background: #00bfff;
+
+    top: 5%;
+    left: -150px;
+
+    animation: blueGlow 10s ease-in-out infinite alternate;
+}
+
+
+body::after {
+
+    background: #8a2be2;
+
+    right: -150px;
+    bottom: 5%;
+
+    animation: purpleGlow 12s ease-in-out infinite alternate;
+}
+
+
+@keyframes blueGlow {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(180px, 150px);
+    }
+
+    100% {
+        transform: translate(50px, 350px);
+    }
+
+}
+
+
+@keyframes purpleGlow {
+
+    0% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-180px, -150px);
+    }
+
+    100% {
+        transform: translate(-50px, -350px);
+    }
+
+}
+/* ================================================= */
+/*              CONTACT LINK STYLE                  */
+/* ================================================= */
+
+.contact-link {
+
+    color: black;
+
+    text-decoration: none;
+
+    font-weight: 500;
+
+    transition:
+        color 0.3s ease,
+        text-shadow 0.3s ease,
+        transform 0.3s ease;
+
+}
+
+
+.contact-link:hover {
+
+    color: #ffffff;
+
+    text-shadow:
+       black 0px 0px 5px,
+       black 0px 0px 10px,
+
+}
+
+ /* ================= BACK TO TOP ================= */
+        #back-to-top-btn {
+            
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: #3b82f6;
+            color: white;
+            cursor: pointer;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        #back-to-top-btn:hover {
+            background-color: #2563eb;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5);
+        }
+
+
+/* Clickable contact icons/effect */
+
+#contact p {
+
+    transition:
+        transform 0.3s ease;
+
+}
+
+
+#contact p:hover {
+
+    transform:
+        translateX(8px);
+
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================================================= -->
+    <!-- NAVBAR -->
+    <!-- ================================================= -->
+
+    <div class="navbar">
+
+        <h2>
+            Mr. Siddhesh Dattatray Bhosale
+        </h2>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#school">School</a>
+
+            <a href="#junior-college">11th-12th</a>
+
+            <a href="#engineering">Engineering</a>
+
+            <a href="#internship">Internship</a>
+
+            <a href="#current-work">Current Work</a>
+
+            <a href="#contact">Contact</a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- HOME -->
+    <!-- ================================================= -->
+
+    <section id="home" class="section">
+
+
+        <!-- LEFT : MY PHOTO -->
+
+        <div class="image">
+
+            <img
+                src="./016A1176.JPG"
+                alt="Siddhesh Dattatray Bhosale"
+            >
+
+        </div>
+
+
+        <!-- RIGHT : MY INFORMATION -->
+
+        <div class="info">
+
+            <h1>
+                Hello,
+            </h1>
+            <h2> I'm Siddhesh Dattatray Bhosale</h2>
+
+            
+
+            <p>
+
+                I am an Electronics and Telecommunication Engineering
+                graduate from A.C. Patil College of Engineering,
+                passionate about technology, data, and software development.
+
+            </p>
+
+            <p>
+
+                With skills in HTML, CSS, SQL, Python, DSA, and DBMS,
+                I have gained practical experience through engineering
+                projects involving CI/CD pipelines in telecommunications
+                and ERP systems.
+
+            </p>
+
+            <p>
+
+                I am particularly interested in Data Analysis,
+                Data Management, and Data Engineering.
+
+            </p>
+
+            <p>
+
+                I am a quick learner, eager to take on new challenges,
+                and currently looking for opportunities to begin my
+                professional career.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- SCHOOL -->
+    <!-- ================================================= -->
+
+    <section id="school" class="section">
+
+
+        <!-- LEFT : SCHOOL INFORMATION -->
+
+        <div class="info">
+
+            <h1>
+                My School
+            </h1>
+
+            <h2>
+                Shikshan Sadhana Mandal's Sadhana Vidyalaya
+            </h2>
+
+            <p>
+
+                I completed my school education from
+                Shikshan Sadhana Mandal's Sadhana Vidyalaya.
+
+            </p>
+
+            <p>
+
+                I studied from
+                <strong>5th Standard to 10th Standard</strong>
+                in this school.
+
+            </p>
+
+            <p>
+
+                My school life helped me build a strong foundation
+                in education, discipline, confidence and values.
+
+            </p>
+
+
+            <!-- 10TH RESULT -->
+
+            <div class="result-box">
+
+                <h3>
+                    10th Standard Result
+                </h3>
+
+                <p>
+                    <strong>Board:</strong> Maharashtra State Board
+                </p>
+
+                <p>
+                    <strong>Year:</strong> 2018
+                </p>
+
+                <!-- <p>
+                    <strong>Percentage:</strong> 73.83 %
+                </p> -->
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT : SCHOOL PHOTO -->
+
+        <div class="image">
+
+            <img
+                src="./School photo.jpg"
+                alt="Sadhana Vidyalaya"
+            >
+
+            <h2>
+                Shikshan Sadhana Mandal's Sadhana Vidyalaya Sion
+            </h2>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- 11TH - 12TH -->
+    <!-- ================================================= -->
+
+    <section id="junior-college" class="section">
+
+
+        <!-- LEFT : COLLEGE PHOTO -->
+
+        <div class="image">
+
+            <img
+                src="./11th-12th.jpg"
+                alt="Junior College"
+            >
+
+            <h2>
+              Sathaye College in Vile Parle East,Mumbai
+            </h2>
+
+        </div>
+
+
+        <!-- RIGHT : INFORMATION -->
+
+        <div class="info">
+
+            <h1>
+                11th & 12th
+            </h1>
+
+            <h2>
+                Junior College Education
+            </h2>
+
+            <p>
+
+                After completing my 10th standard,
+                I continued my higher secondary education
+                at <strong>Sathaye College in Vile Parle East, Mumbai</strong>.
+
+            </p>
+
+            <p>
+
+                I completed my
+                <strong>11th and 12th Standard</strong>
+                from this college.
+
+            </p>
+
+            <p>
+
+                During this period, I developed my academic
+                knowledge and prepared myself for engineering education.
+
+            </p>
+
+
+            <!-- 12TH RESULT -->
+
+            <div class="result-box">
+
+                <h3>
+                    12th Standard Result
+                </h3>
+
+                <p>
+                    <strong>Board:</strong> Maharashtra State Board
+                </p>
+
+                <p>
+                    <strong>Year:</strong> 2020
+                </p>
+
+                <!-- <p>
+                    <strong>Percentage:</strong> 49.50 %
+                </p> -->
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- ENGINEERING -->
+    <!-- ================================================= -->
+
+    <section id="engineering" class="section">
+
+
+        <!-- LEFT : ENGINEERING INFORMATION -->
+
+        <div class="info">
+
+            <h1>
+                Engineering
+            </h1>
+
+            <h2>
+                Electronics & Telecommunication Engineering
+            </h2>
+
+            <p>
+
+                After completing my 12th standard,
+                I joined
+
+                <strong>
+                    A.C. Patil College of Engineering
+                </strong>
+
+                for my Engineering education.
+
+            </p>
+
+            <p>
+
+                I completed my
+                <strong>
+                    Electronics and Telecommunication Engineering
+                </strong>
+
+                from A.C. Patil College of Engineering , Kharghar, Navi Mumbai.
+
+            </p>
+
+            <p>
+
+                During engineering, I developed technical skills
+                in HTML, CSS, SQL, Python, DSA and DBMS.
+
+            </p>
+
+            <p>
+
+                I also worked on engineering projects involving
+                CI/CD pipelines in telecommunications and ERP systems.
+
+            </p>
+
+
+            <!-- ENGINEERING RESULT -->
+
+            <div class="result-box">
+
+                <h3>
+                    Engineering Result
+                </h3>
+
+                <p>
+                    <strong>Degree:</strong>
+                    Electronics & Telecommunication Engineering
+                </p>
+
+                <p>
+                    <strong>College:</strong>
+                    A.C. Patil College of Engineering In Kharghar, Navi Mumbai
+                </p>
+
+                <p>
+                    <strong>Passing Year:</strong>
+                    2026
+                </p>
+
+                <!-- <p>
+                    <strong>CGPA / Percentage:</strong>
+                   6.58 CGPA / 60.09 %
+                </p> -->
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT : ENGINEERING COLLEGE PHOTO -->
+
+        <div class="image">
+
+            <img
+                src="./ac.jpg"
+                alt="A.C. Patil College of Engineering"
+            >
+
+            <h2>
+                A.C. Patil College of Engineering
+            </h2>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- INTERNSHIP -->
+    <!-- ================================================= -->
+
+    <section id="internship" class="section">
+
+    <!-- LEFT : INTERNSHIP PHOTO -->
+
+    <div class="image">
+
+        <img style="height: 500px;"
+            src="./job.jpg"
+            alt="Internship Experience"
+        >
+
+        <h2>
+            Internship Experience
+        </h2>
+
+    </div>
+
+
+    <!-- RIGHT : INTERNSHIP INFORMATION -->
+
+    <div class="info">
+
+        <h1>
+            Internship
+        </h1>
+
+        <h2>
+            Project Management Intern
+        </h2>
+
+        <p>
+
+            I completed a six-month internship as a
+            <strong>Project Management Intern</strong>, where I gained
+            practical experience in project coordination, planning,
+            tracking, and operations.
+
+        </p>
+
+        <p>
+
+            During my internship, I supported project planning and
+            coordination, monitored project progress and timelines,
+            prepared reports and documentation, and assisted the
+            project management team with day-to-day activities.
+
+        </p>
+
+        <p>
+
+            This experience helped me develop strong skills in
+            <strong>project management, communication, coordination,
+            problem-solving, reporting, and teamwork</strong>, while
+            giving me valuable exposure to a professional working
+            environment.
+
+        </p>
+
+        <p>
+
+            <strong>Company:</strong>
+           DIGITALEDU IT SOLUTIONS PRIVATE LIMITED
+
+
+        </p>
+
+        <p>
+
+            <strong>Duration:</strong>
+            November 24, 2025 – April 24, 2026
+            (6 Months)
+
+        </p>
+
+        <p>
+
+            <strong>Role:</strong>
+            Project Management Intern
+
+        </p>
+
+        <p>
+
+            <strong>Department:</strong>
+            Operations / Project Management
+
+        </p>
+
+        <p>
+
+            <strong>Location:</strong>
+            Navi Mumbai
+
+        </p>
+
+        <p>
+
+            <strong>Key Skills:</strong>
+            Project Planning, Project Coordination, Progress Tracking,
+            Reporting, Documentation, Communication, Teamwork
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+
+    <!-- ================================================= -->
+    <!-- CURRENT WORK EXPERIENCE -->
+    <!-- ================================================= -->
+
+    <section id="current-work" class="section" style="background-color: #f7f7f7;">
+
+        <!-- LEFT : CURRENT WORK INFORMATION -->
+
+        <div class="info">
+
+            <h1>
+                Current Work Experience
+            </h1>
+
+            <h2>
+                Data Analyst
+            </h2>
+
+            <p>
+                I am currently working as a <strong>Data Analyst at Farohar Enterprizes</strong>,
+                a Specialist Outsourced Services (SOS) company that provides services across
+                areas including data management, digitization, e-archiving, software services,
+                and marine and offshore data services.
+            </p>
+
+            <p>
+                In my role, I work with data and information to help maintain organised,
+                accurate, and usable records. My work may include reviewing source data,
+                checking data quality, identifying missing or inconsistent information,
+                and preparing data for further use and reporting, depending on project needs.
+            </p>
+
+            <p>
+                My role supports data management and analysis workflows, where attention to
+                detail, structured documentation, data validation, and clear communication
+                are important for maintaining reliable information.
+            </p>
+
+            <p>
+                <strong>Company:</strong>
+                Farohar Enterprizes
+            </p>
+
+            <p>
+                <strong>Role:</strong>
+                Data Analyst
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                September 2026 – Present
+            </p>
+
+            <p>
+                <strong>Relevant Skills:</strong>
+                Data Analysis, Data Management, Data Cleaning, Data Validation,
+                Data Quality Checks, Data Organisation, Documentation, Reporting,
+                Attention to Detail, Problem-Solving, and Communication
+            </p>
+
+        </div>
+
+        <!-- RIGHT : CURRENT WORK IMAGE -->
+<div class="image">
+    <img
+        src="./cropped-FEL1.png"
+        alt="Farohar Enterprizes Company Logo"
+        style="
+            width: 100%;
+            max-width: 480px;
+            height: 280px;
+            object-fit: contain;
+            display: block;
+            margin: auto;
+        "
+    >
+
+    <h2>Data Analyst at Farohar Enterprizes</h2>
+</div>
+
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- CONTACT -->
+    <!-- ================================================= -->
+
+   <!-- ================================================= -->
+<!-- CONTACT -->
+<!-- ================================================= -->
+
+<section id="contact">
+
+    <h1>
+        Contact / Links
+    </h1>
+
+    <br>
+
+    <p>
+        <strong>Email:</strong>
+        <a
+            href="mailto:siddheshbhosale002@gmail.com"
+            class="contact-link"
+        >
+           siddheshbhosale002@gmail.com
+        </a>
+    </p>
+
+    <p>
+        <strong>Mobile:</strong>
+        <a
+            href="tel:+918104425264"
+            class="contact-link"
+        >
+            8104425264
+        </a>
+    </p>
+
+    <p>
+        <strong>WhatsApp:</strong>
+        <a
+            href="https://wa.me/918104425264"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-link"
+        >
+            8104425264
+        </a>
+    </p>
+
+    
+
+</section>
+ <footer style="text-align: center; padding: 20px; background-color: #000000; color: white;">
+        <p>
+            &copy; 2026 Siddhesh Dattatray Bhosale. All rights reserved.
+        </p>
+    </footer>
+     <button id="back-to-top-btn" title="Go to top">
+        ⬆️
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+;
+    <!-- ================================================= -->
+    <!-- SCROLL ANIMATION JAVASCRIPT -->
+    <!-- ================================================= -->
+
+    <script>
+
+        const sections = document.querySelectorAll(".section");
+
+
+        const observer = new IntersectionObserver(
+
+            (entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.2
+            }
+
+        );
+
+
+        sections.forEach((section) => {
+
+            observer.observe(section);
+
+        });
+         // ================= BACK TO TOP BUTTON =================
+        const backToTopBtn = document.getElementById('back-to-top-btn');
+
+        window.addEventListener('scroll', () => {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = 'block';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        });
+
+    </script>
+
+
+</body>
+
+</html>
